@@ -161,7 +161,7 @@
     .event .source a { color: #a8d7d4; }
     .timeline-figure { margin: 1rem 0 .2rem; }
     .timeline-figure img {
-      display: block; width: min(100%, 720px); max-height: 430px; margin: 0 auto;
+      display: block; width: min(100%, 520px); height: clamp(150px, 22vw, 250px); margin: 0 auto;
       object-fit: contain; border: 1px solid var(--line); border-radius: .75rem;
       background: rgba(0,0,0,.24);
     }
@@ -189,8 +189,16 @@
     .photo-card h3 { margin: .25rem 0 .5rem; font-size: 1rem; }
     .photo-card h3 a { color: var(--ink); text-decoration-color: var(--accent); text-underline-offset: .2em; }
     .photo-card figure { margin: 0; }
-    .photo-card img { display: block; width: 100%; height: clamp(240px, 32vw, 390px); object-fit: contain; border: 1px solid var(--line); border-radius: .65rem; background: rgba(0,0,0,.24); }
+    .photo-card img { display: block; width: 100%; height: 190px; object-fit: contain; border: 1px solid var(--line); border-radius: .65rem; background: rgba(0,0,0,.24); }
     .photo-card figcaption { margin-top: .5rem; color: #9eafbf; font-size: .78rem; line-height: 1.5; }
+    .photo-open { display: block; max-width: 100%; margin: 0 auto; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
+    .photo-card .photo-open { width: 100%; }
+    .photo-open:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: .75rem; }
+    .photo-lightbox { width: max-content; max-width: calc(100vw - 2rem); max-height: calc(100vh - 2rem); padding: 1rem; overflow: auto; border: 1px solid var(--line); border-radius: .9rem; background: #09131e; color: var(--ink); }
+    .photo-lightbox::backdrop { background: rgba(0, 0, 0, .82); }
+    .photo-lightbox__close { position: sticky; top: 0; display: block; margin: 0 0 .75rem auto; padding: .5rem .75rem; border: 1px solid var(--line); border-radius: .5rem; background: #142535; color: var(--ink); cursor: pointer; }
+    .photo-lightbox__image { display: block; width: auto; height: auto; max-width: none; max-height: none; }
+    .photo-lightbox__caption { max-width: 720px; margin: .65rem 0 0; color: #c2cdda; font-size: .85rem; line-height: 1.5; }
     .archive-date { color: var(--gold); font-size: .75rem; font-weight: 750; letter-spacing: .08em; }
     .topic-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; margin: 1rem 0 2.5rem; }
     .topic { padding: 1.1rem 1.2rem; min-height: 210px; }
@@ -223,7 +231,7 @@
       .hero-copy { padding: 2rem 0 1.7rem; }
       .intro-grid, .topic-grid { grid-template-columns: 1fr; }
       .photo-gallery { grid-template-columns: 1fr; }
-      .photo-card img { height: min(82vw, 390px); }
+      .photo-card img { height: 170px; }
       .archive-grid { grid-template-columns: 1fr; }
       .section-heading { align-items: flex-start; flex-direction: column; }
       .wealth-figure > div { grid-template-columns: 110px minmax(30px, 1fr) 55px; font-size: .7rem; }

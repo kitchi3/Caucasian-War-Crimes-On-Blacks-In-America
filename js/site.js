@@ -16,3 +16,38 @@ const search = document.querySelector("#timeline-search");
     }
     search.addEventListener("input", filterTimeline);
     filterTimeline();
+
+    const lightbox = document.createElement("dialog");
+    lightbox.className = "photo-lightbox";
+    lightbox.setAttribute("aria-label", "Full-size photo");
+    const closeButton = document.createElement("button");
+    closeButton.className = "photo-lightbox__close";
+    closeButton.type = "button";
+    closeButton.textContent = "Close";
+    const fullImage = document.createElement("img");
+    fullImage.className = "photo-lightbox__image";
+    const caption = document.createElement("p");
+    caption.className = "photo-lightbox__caption";
+    lightbox.append(closeButton, fullImage, caption);
+    document.body.append(lightbox);
+
+    document.querySelectorAll("#uploaded-photos img, .timeline-figure img").forEach((image) => {
+      const trigger = document.createElement("button");
+      trigger.className = "photo-open";
+      trigger.type = "button";
+      trigger.setAttribute("aria-label", `View full-size image: ${image.alt}`);
+      image.before(trigger);
+      trigger.append(image);
+      trigger.addEventListener("click", () => {
+        fullImage.src = image.currentSrc;
+        fullImage.alt = image.alt;
+        caption.textContent = image.closest("figure")?.querySelector("figcaption")?.textContent ?? image.alt;
+        lightbox.showModal();
+        closeButton.focus();
+      });
+    });
+
+    closeButton.addEventListener("click", () => lightbox.close());
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) lightbox.close();
+    });
