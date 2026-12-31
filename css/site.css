@@ -184,6 +184,13 @@
     .archive-card h3 { margin: .2rem 0; }
     .archive-card p { margin: .4rem 0; color: #aebdcb; font-size: .85rem; }
     .archive-card img { width: 100%; max-height: 300px; object-fit: contain; border-radius: .65rem; background: rgba(0,0,0,.25); }
+    .photo-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+    .photo-card { padding: 1rem; }
+    .photo-card h3 { margin: .25rem 0 .5rem; font-size: 1rem; }
+    .photo-card h3 a { color: var(--ink); text-decoration-color: var(--accent); text-underline-offset: .2em; }
+    .photo-card figure { margin: 0; }
+    .photo-card img { display: block; width: 100%; height: clamp(240px, 32vw, 390px); object-fit: contain; border: 1px solid var(--line); border-radius: .65rem; background: rgba(0,0,0,.24); }
+    .photo-card figcaption { margin-top: .5rem; color: #9eafbf; font-size: .78rem; line-height: 1.5; }
     .archive-date { color: var(--gold); font-size: .75rem; font-weight: 750; letter-spacing: .08em; }
     .topic-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; margin: 1rem 0 2.5rem; }
     .topic { padding: 1.1rem 1.2rem; min-height: 210px; }
@@ -215,6 +222,8 @@
       .hero-scene { width: 85%; right: -27%; top: 1.5rem; opacity: .25; }
       .hero-copy { padding: 2rem 0 1.7rem; }
       .intro-grid, .topic-grid { grid-template-columns: 1fr; }
+      .photo-gallery { grid-template-columns: 1fr; }
+      .photo-card img { height: min(82vw, 390px); }
       .archive-grid { grid-template-columns: 1fr; }
       .section-heading { align-items: flex-start; flex-direction: column; }
       .wealth-figure > div { grid-template-columns: 110px minmax(30px, 1fr) 55px; font-size: .7rem; }
